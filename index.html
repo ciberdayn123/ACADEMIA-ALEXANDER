@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia Alexander | Cursos Prefacultativos & Nivelación Bolivia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --gold: #E8B84B;
+      --gold2: #F7D26E;
+      --gold3: #C9930A;
+      --navy: #06080F;
+      --navy2: #0B1120;
+      --navy3: #111927;
+      --navy4: #182135;
+      --border: #1E2D47;
+      --border2: #243555;
+      --cyan: #38BDF8;
+      --cyan2: rgba(56,189,248,0.15);
+      --emerald: #34D399;
+      --rose: #FB7185;
+      --purple: #A78BFA;
+      --white: #EEF3FF;
+      --muted: #5D7699;
+      --muted2: #8AA3C4;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* GRAIN */
+    body::before {
+      content:'';
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      opacity:0.025;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ─────── NAV ─────── */
+    nav {
+      position:sticky; top:0; z-index:200;
+      background: rgba(6,8,15,0.94);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width:1300px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      height:70px; padding:0 2rem; gap:1.5rem;
+    }
+    .nav-logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+    .nav-emblem {
+      width:42px; height:42px; border-radius:12px; flex-shrink:0;
+      background: linear-gradient(135deg, var(--gold), var(--gold3));
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Playfair Display',serif; font-weight:900; font-size:1.25rem;
+      color:var(--navy); box-shadow:0 0 24px rgba(232,184,75,0.4);
+    }
+    .nav-brand-text { line-height:1.1; }
+    .nav-brand-main { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:900; color:var(--white); letter-spacing:.5px; }
+    .nav-brand-sub { font-size:0.6rem; letter-spacing:3px; color:var(--gold); text-transform:uppercase; font-weight:600; }
+    .nav-links { display:flex; align-items:center; gap:2rem; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:0.875rem; font-weight:500; transition:color .2s; letter-spacing:.3px; }
+    .nav-links a:hover { color:var(--white); }
+    .btn-wa {
+      display:flex; align-items:center; gap:8px;
+      background:linear-gradient(135deg, #25D366, #128C7E);
+      color:#fff; font-weight:700; font-size:0.82rem; letter-spacing:.5px;
+      padding:10px 20px; border-radius:10px; text-decoration:none;
+      box-shadow:0 0 20px rgba(37,211,102,0.25); transition:all .25s;
+    }
+    .btn-wa:hover { transform:translateY(-2px); box-shadow:0 4px 28px rgba(37,211,102,0.45); }
+
+    /* ─────── HERO ─────── */
+    .hero {
+      position:relative; min-height:100vh;
+      display:flex; align-items:center;
+      padding:6rem 2rem 4rem;
+      overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse 70% 55% at 65% 35%, rgba(56,189,248,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 45% at 15% 75%, rgba(232,184,75,0.05) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 80% at 50% -20%, rgba(167,139,250,0.04) 0%, transparent 60%),
+        var(--navy);
+    }
+    .hero-grid {
+      position:absolute; inset:0; z-index:0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity:.35;
+      -webkit-mask: radial-gradient(ellipse at center, black 20%, transparent 75%);
+      mask: radial-gradient(ellipse at center, black 20%, transparent 75%);
+    }
+    .hero-inner {
+      position:relative; z-index:1;
+      max-width:1300px; margin:0 auto; width:100%;
+      display:grid; grid-template-columns:1.1fr 0.9fr; gap:5rem; align-items:center;
+    }
+    .hero-pill {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(232,184,75,0.08); border:1px solid rgba(232,184,75,0.25);
+      color:var(--gold); font-size:0.7rem; font-weight:700; letter-spacing:2.5px;
+      text-transform:uppercase; padding:7px 16px; border-radius:100px; margin-bottom:1.8rem;
+    }
+    .hero-pill .dot { width:7px; height:7px; border-radius:50%; background:var(--gold); animation:blink 1.6s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.8rem, 5.5vw, 5rem);
+      line-height:1.05; font-weight:900;
+      color:var(--white); margin-bottom:1rem; letter-spacing:-.5px;
+    }
+    .hero h1 em { font-style:italic; color:var(--gold); }
+    .hero-desc { font-size:1.05rem; color:var(--muted2); line-height:1.75; margin-bottom:2.2rem; max-width:540px; }
+    .hero-ctas { display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:3rem; }
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:10px;
+      background:linear-gradient(135deg, var(--gold), var(--gold3));
+      color:var(--navy); font-weight:800; font-size:0.92rem; letter-spacing:.5px;
+      padding:14px 30px; border-radius:12px; text-decoration:none;
+      box-shadow:0 0 32px rgba(232,184,75,0.3); transition:all .25s;
+    }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 40px rgba(232,184,75,0.5); }
+    .btn-ghost {
+      display:inline-flex; align-items:center; gap:10px;
+      border:1.5px solid var(--border2); color:var(--muted2); font-weight:600; font-size:0.9rem;
+      padding:14px 26px; border-radius:12px; text-decoration:none; transition:all .25s;
+    }
+    .btn-ghost:hover { border-color:var(--cyan); color:var(--cyan); }
+    .hero-stats { display:flex; gap:2.5rem; flex-wrap:wrap; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:900; color:var(--gold); line-height:1; }
+    .stat-label { font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; font-weight:600; margin-top:2px; }
+
+    .hero-right { position:relative; }
+    .hero-imgbox {
+      border-radius:24px; overflow:hidden; border:1px solid var(--border);
+      box-shadow:0 0 80px rgba(56,189,248,0.08), 0 40px 80px rgba(0,0,0,0.5);
+      position:relative;
+    }
+    .hero-imgbox img { width:100%; height:500px; object-fit:cover; display:block; }
+    .hero-imgbox::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(180deg, transparent 45%, rgba(6,8,15,0.9) 100%);
+    }
+    .card-float {
+      position:absolute; background:rgba(11,17,32,0.95); backdrop-filter:blur(12px);
+      border:1px solid var(--border2); border-radius:16px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.5); z-index:2;
+    }
+    .cf1 { bottom:-18px; left:-24px; padding:16px 22px; display:flex; align-items:center; gap:14px; }
+    .cf1-ic { width:44px; height:44px; border-radius:11px; background:linear-gradient(135deg,var(--gold),var(--gold3)); display:flex; align-items:center; justify-content:center; color:var(--navy); font-size:1.1rem; flex-shrink:0; }
+    .cf1 strong { display:block; font-size:0.9rem; color:var(--white); }
+    .cf1 span { font-size:0.72rem; color:var(--muted2); }
+    .cf2 { top:22px; right:-22px; padding:14px 20px; text-align:center; }
+    .cf2 .price { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--gold); line-height:1; }
+    .cf2 small { display:block; font-size:0.68rem; color:var(--muted2); letter-spacing:1.5px; text-transform:uppercase; }
+
+    /* ─────── SCHEDULE STRIP ─────── */
+    .strip {
+      background:var(--navy2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+      padding:1.4rem 2rem;
+    }
+    .strip-inner {
+      max-width:1300px; margin:0 auto;
+      display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; align-items:center;
+    }
+    .strip-item {
+      display:flex; align-items:center; gap:10px;
+      background:var(--navy3); border:1px solid var(--border);
+      border-radius:10px; padding:9px 16px;
+    }
+    .strip-item i { color:var(--gold); font-size:1rem; }
+    .strip-item .lbl { font-size:0.72rem; color:var(--muted); display:block; letter-spacing:1px; text-transform:uppercase; font-weight:600; }
+    .strip-item .val { font-size:0.88rem; color:var(--white); font-weight:700; }
+
+    /* ─────── SHARED SECTION ─────── */
+    section { padding:5.5rem 2rem; position:relative; z-index:1; }
+    .sec-wrap { max-width:1300px; margin:0 auto; }
+    .sec-head { text-align:center; margin-bottom:3.5rem; }
+    .sec-tag {
+      display:inline-flex; align-items:center; gap:7px;
+      background:rgba(56,189,248,0.07); border:1px solid rgba(56,189,248,0.2);
+      color:var(--cyan); font-size:0.7rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+      padding:6px 15px; border-radius:100px; margin-bottom:1rem;
+    }
+    .sec-head h2 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.2rem,4.5vw,3.6rem); font-weight:900; letter-spacing:-.5px;
+      color:var(--white); line-height:1.05;
+    }
+    .sec-head h2 em { font-style:italic; color:var(--gold); }
+    .sec-head p { color:var(--muted2); margin-top:.9rem; font-size:1.05rem; max-width:600px; margin-inline:auto; line-height:1.7; }
+
+    /* ─────── DIRECTOR PROFILE ─────── */
+    .profile-section { background:var(--navy2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .profile-grid {
+      max-width:1300px; margin:0 auto;
+      display:grid; grid-template-columns:400px 1fr; gap:4rem; align-items:start;
+    }
+    .profile-card {
+      background:var(--navy3); border:1px solid var(--border2); border-radius:24px;
+      overflow:hidden; position:relative;
+    }
+    .profile-card-top {
+      height:220px; position:relative;
+      background:linear-gradient(135deg, #0a1628 0%, #142038 50%, #0a1628 100%);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .profile-card-top::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse at center, rgba(232,184,75,0.12) 0%, transparent 70%);
+    }
+    .profile-avatar {
+      width:120px; height:120px; border-radius:50%;
+      background:linear-gradient(135deg, var(--gold), var(--gold3));
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Playfair Display',serif; font-size:3rem; font-weight:900;
+      color:var(--navy); border:4px solid rgba(232,184,75,0.5);
+      box-shadow:0 0 40px rgba(232,184,75,0.3); z-index:1;
+      position:relative;
+    }
+    .profile-body { padding:1.8rem; }
+    .profile-name { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:900; color:var(--white); line-height:1.1; margin-bottom:.3rem; }
+    .profile-title { font-size:0.8rem; letter-spacing:2px; color:var(--gold); text-transform:uppercase; font-weight:700; margin-bottom:1.2rem; }
+    .profile-contact { display:flex; flex-direction:column; gap:.6rem; }
+    .profile-contact a {
+      display:flex; align-items:center; gap:10px;
+      background:var(--navy4); border:1px solid var(--border);
+      border-radius:10px; padding:10px 14px; text-decoration:none;
+      color:var(--white); font-size:0.86rem; font-weight:600;
+      transition:border-color .2s, transform .2s;
+    }
+    .profile-contact a:hover { border-color:var(--gold); transform:translateX(4px); }
+    .profile-contact a i { color:var(--gold); width:18px; text-align:center; }
+
+    .profile-info { }
+    .profile-info h3 {
+      font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900;
+      color:var(--white); margin-bottom:.6rem; letter-spacing:-.3px;
+    }
+    .profile-info h3 em { font-style:italic; color:var(--gold); }
+    .profile-info > p { color:var(--muted2); font-size:1rem; line-height:1.75; margin-bottom:2rem; }
+    .creds-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem; }
+    .cred-item {
+      background:var(--navy3); border:1px solid var(--border);
+      border-radius:14px; padding:1.2rem 1.4rem;
+      display:flex; align-items:flex-start; gap:12px;
+      transition:border-color .25s, transform .25s;
+    }
+    .cred-item:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .cred-icon {
+      width:36px; height:36px; border-radius:10px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center; font-size:0.95rem;
+    }
+    .cred-item h5 { font-size:0.88rem; font-weight:700; color:var(--white); margin-bottom:.2rem; line-height:1.3; }
+    .cred-item p { font-size:0.76rem; color:var(--muted2); line-height:1.5; }
+    .areas-strip { display:flex; flex-wrap:wrap; gap:.6rem; }
+    .area-badge {
+      display:flex; align-items:center; gap:6px;
+      background:rgba(232,184,75,0.07); border:1px solid rgba(232,184,75,0.2);
+      color:var(--gold2); font-size:0.76rem; font-weight:700; letter-spacing:.5px;
+      padding:6px 14px; border-radius:100px;
+    }
+
+    /* ─────── WHY ─────── */
+    .why-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.4rem;
+    }
+    .why-card {
+      background:var(--navy3); border:1px solid var(--border);
+      border-radius:18px; padding:2rem;
+      transition:border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .why-card:hover { border-color:var(--gold); transform:translateY(-5px); box-shadow:0 14px 50px rgba(232,184,75,0.08); }
+    .why-ic { width:52px; height:52px; border-radius:15px; margin-bottom:1.3rem; display:flex; align-items:center; justify-content:center; font-size:1.25rem; }
+    .why-card h4 { font-size:1rem; font-weight:700; margin-bottom:.5rem; color:var(--white); }
+    .why-card p { font-size:0.875rem; color:var(--muted2); line-height:1.7; }
+
+    /* ─────── UNIVERSITIES ─────── */
+    .unis-wrap { max-width:1300px; margin:0 auto; }
+
+    /* Category tabs */
+    .cat-tabs { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2rem; justify-content:center; }
+    .cat-tab {
+      display:flex; align-items:center; gap:8px;
+      background:var(--navy3); border:1px solid var(--border);
+      border-radius:100px; padding:8px 18px; cursor:pointer;
+      font-size:0.8rem; font-weight:700; color:var(--muted2);
+      transition:all .2s; text-decoration:none;
+    }
+    .cat-tab:hover, .cat-tab.active { background:rgba(232,184,75,0.1); border-color:rgba(232,184,75,0.35); color:var(--gold); }
+
+    .uni-block {
+      background:var(--navy3); border:1px solid var(--border);
+      border-radius:22px; margin-bottom:1.8rem; overflow:hidden;
+    }
+    .uni-block-header {
+      display:flex; align-items:center; gap:16px;
+      padding:1.5rem 2rem; border-bottom:1px solid var(--border);
+      cursor:pointer; transition:background .2s;
+    }
+    .uni-block-header:hover { background:rgba(255,255,255,0.015); }
+    .uni-block-icon {
+      width:50px; height:50px; border-radius:14px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+    }
+    .uni-block-header h3 { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:900; flex:1; }
+    .chevron { color:var(--muted); transition:transform .35s; }
+    .uni-block-body { padding:2rem; display:none; }
+    .uni-block-body.open { display:block; }
+    .uni-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:1.3rem; }
+
+    .uni-card {
+      background:var(--navy2); border:1px solid var(--border);
+      border-radius:16px; overflow:hidden;
+      transition:border-color .3s, transform .3s;
+    }
+    .uni-card:hover { border-color:var(--cyan); transform:translateY(-3px); }
+    .uni-card-head { height:130px; position:relative; overflow:hidden; }
+    .uni-card-head img { width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.75) saturate(.8); }
+    .uni-card-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(6,8,15,.1) 0%, rgba(6,8,15,.85) 100%);
+      display:flex; align-items:flex-end; padding:12px 14px;
+    }
+    .uni-name { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:900; color:#fff; line-height:1; }
+    .uni-city { font-size:0.68rem; color:var(--gold); font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+    .uni-card-body { padding:1.1rem 1.3rem; }
+    .sub-group { margin-bottom:.9rem; }
+    .sub-group-title {
+      font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px;
+      display:flex; align-items:center; gap:6px; margin-bottom:7px;
+    }
+    .sub-list { display:flex; flex-wrap:wrap; gap:5px; }
+    .sub-pill {
+      font-size:0.7rem; font-weight:600; padding:3px 10px; border-radius:100px;
+      background:rgba(255,255,255,0.04); border:1px solid var(--border); color:var(--muted2);
+    }
+
+    /* Colors */
+    .bg-gold { background:rgba(232,184,75,0.1); }
+    .bg-cyan { background:rgba(56,189,248,0.1); }
+    .bg-emerald { background:rgba(52,211,153,0.1); }
+    .bg-rose { background:rgba(251,113,133,0.1); }
+    .bg-purple { background:rgba(167,139,250,0.1); }
+    .c-gold { color:var(--gold); } .c-cyan { color:var(--cyan); }
+    .c-emerald { color:var(--emerald); } .c-rose { color:var(--rose); } .c-purple { color:var(--purple); }
+    .c-muted { color:var(--muted2); }
+
+    /* ESFM specialties */
+    .esfm-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.1rem; }
+    .esfm-card {
+      background:var(--navy2); border:1px solid var(--border); border-radius:14px;
+      padding:1.3rem 1.4rem; transition:border-color .25s, transform .25s;
+    }
+    .esfm-card:hover { border-color:var(--emerald); transform:translateY(-2px); }
+    .esfm-card-top { display:flex; align-items:center; gap:10px; margin-bottom:1rem; }
+    .esfm-ic { width:38px; height:38px; border-radius:10px; background:rgba(52,211,153,0.1); display:flex; align-items:center; justify-content:center; font-size:0.95rem; color:var(--emerald); flex-shrink:0; }
+    .esfm-card-top h4 { font-size:0.95rem; font-weight:800; color:var(--white); line-height:1.2; }
+    .esfm-spec-badge { display:inline-flex; align-items:center; gap:4px; background:rgba(52,211,153,0.08); border:1px solid rgba(52,211,153,0.2); color:var(--emerald); font-size:0.65rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:3px 10px; border-radius:100px; margin-bottom:8px; }
+
+    /* ─────── SCHEDULE CARDS ─────── */
+    .sched-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.4rem; }
+    .sched-card {
+      background:var(--navy3); border:1px solid var(--border); border-radius:18px;
+      padding:1.8rem; position:relative; overflow:hidden;
+      transition:border-color .3s, transform .3s;
+    }
+    .sched-card:hover { border-color:var(--cyan); transform:translateY(-4px); }
+    .sched-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--gold), var(--cyan)); }
+    .sched-card h4 { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:900; margin-bottom:.4rem; }
+    .sched-time { font-family:'JetBrains Mono',monospace; font-size:1.1rem; color:var(--gold); font-weight:700; margin-bottom:.5rem; }
+    .sched-days { font-size:0.82rem; color:var(--muted2); margin-bottom:1rem; }
+    .badges { display:flex; flex-wrap:wrap; gap:6px; }
+    .badge { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; padding:4px 10px; border-radius:8px; }
+    .badge-g { background:rgba(52,211,153,0.1); color:var(--emerald); border:1px solid rgba(52,211,153,0.2); }
+    .badge-c { background:rgba(56,189,248,0.1); color:var(--cyan); border:1px solid rgba(56,189,248,0.2); }
+    .badge-y { background:rgba(232,184,75,0.1); color:var(--gold); border:1px solid rgba(232,184,75,0.2); }
+    .badge-r { background:rgba(251,113,133,0.1); color:var(--rose); border:1px solid rgba(251,113,133,0.2); }
+
+    /* ─────── METHODOLOGY ─────── */
+    .method-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .method-imgwrap { border-radius:22px; overflow:hidden; border:1px solid var(--border); position:relative; }
+    .method-imgwrap img { width:100%; height:440px; object-fit:cover; display:block; }
+    .method-imgwrap::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%,rgba(6,8,15,.7) 100%); }
+    .method-items { display:flex; flex-direction:column; gap:1.6rem; margin-top:2rem; }
+    .method-item { display:flex; gap:1.2rem; align-items:flex-start; }
+    .m-num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:var(--gold); opacity:.5; line-height:1; min-width:42px; }
+    .method-item h5 { font-size:0.95rem; font-weight:700; margin-bottom:.3rem; color:var(--white); }
+    .method-item p { font-size:0.86rem; color:var(--muted2); line-height:1.7; }
+
+    /* ─────── RESOURCES ─────── */
+    .res-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.2rem; max-width:1300px; margin:0 auto; }
+    .res-card {
+      background:var(--navy3); border:1px solid var(--border); border-radius:16px;
+      padding:1.6rem; text-align:center; transition:border-color .3s, transform .3s;
+    }
+    .res-card:hover { border-color:var(--purple); transform:translateY(-4px); }
+    .res-ic { font-size:2rem; margin-bottom:.9rem; display:block; }
+    .res-card h5 { font-size:0.95rem; font-weight:700; margin-bottom:.5rem; }
+    .res-card p { font-size:0.82rem; color:var(--muted2); line-height:1.65; }
+
+    /* ─────── PRICING ─────── */
+    .pricing-wrap { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.5rem; max-width:1100px; margin:0 auto; }
+    .price-card {
+      background:var(--navy3); border:1px solid var(--border); border-radius:22px;
+      padding:2.2rem; transition:border-color .3s, transform .3s;
+      position:relative; overflow:hidden;
+    }
+    .price-card.featured {
+      border-color:var(--gold); background:linear-gradient(160deg, var(--navy3) 0%, rgba(232,184,75,0.06) 100%);
+      box-shadow:0 0 40px rgba(232,184,75,0.12);
+    }
+    .price-card.featured::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--gold), var(--gold2)); }
+    .price-featured-label {
+      position:absolute; top:18px; right:18px;
+      background:linear-gradient(135deg,var(--gold),var(--gold3)); color:var(--navy);
+      font-size:0.62rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
+      padding:4px 12px; border-radius:100px;
+    }
+    .price-card h4 { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:900; margin-bottom:1rem; }
+    .price-num { font-family:'Playfair Display',serif; font-size:3.5rem; font-weight:900; color:var(--gold); line-height:1; }
+    .price-num span { font-size:1.5rem; font-weight:700; }
+    .price-per { font-size:0.8rem; color:var(--muted); margin-bottom:1.5rem; margin-top:.2rem; }
+    .price-features { list-style:none; display:flex; flex-direction:column; gap:.7rem; margin-bottom:2rem; }
+    .price-features li { display:flex; align-items:center; gap:9px; font-size:0.88rem; color:var(--muted2); }
+    .price-features li i { color:var(--emerald); font-size:.8rem; }
+    .btn-enroll {
+      display:block; text-align:center; padding:13px;
+      border:1.5px solid var(--border2); border-radius:12px;
+      color:var(--white); font-weight:700; font-size:0.88rem; text-decoration:none;
+      transition:all .25s; letter-spacing:.5px;
+    }
+    .btn-enroll:hover { border-color:var(--cyan); color:var(--cyan); }
+    .btn-enroll.gold {
+      background:linear-gradient(135deg, var(--gold), var(--gold3));
+      border-color:transparent; color:var(--navy);
+      box-shadow:0 0 28px rgba(232,184,75,0.3);
+    }
+    .btn-enroll.gold:hover { transform:translateY(-2px); box-shadow:0 6px 36px rgba(232,184,75,0.5); }
+
+    /* ─────── CONTACT ─────── */
+    .contact-wrap { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .contact-info h2 { font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; letter-spacing:-.5px; margin-bottom:1rem; }
+    .contact-info h2 em { font-style:italic; color:var(--gold); }
+    .contact-info > p { color:var(--muted2); line-height:1.75; margin-bottom:2rem; }
+    .contact-detail { display:flex; align-items:flex-start; gap:14px; margin-bottom:1.4rem; }
+    .cd-ic { width:42px; height:42px; border-radius:12px; background:rgba(232,184,75,0.1); border:1px solid rgba(232,184,75,0.2); display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:1rem; flex-shrink:0; }
+    .cd-text strong { display:block; font-size:0.92rem; font-weight:700; margin-bottom:2px; }
+    .cd-text span { font-size:0.8rem; color:var(--muted2); }
+
+    .contact-form {
+      background:var(--navy3); border:1px solid var(--border);
+      border-radius:22px; padding:2.2rem;
+    }
+    .contact-form h4 { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:900; margin-bottom:1.6rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-group { display:flex; flex-direction:column; gap:.5rem; margin-bottom:1.1rem; }
+    .form-group label { font-size:0.78rem; font-weight:700; color:var(--muted2); text-transform:uppercase; letter-spacing:1px; }
+    .form-group input, .form-group select {
+      background:var(--navy4); border:1px solid var(--border);
+      border-radius:10px; padding:11px 14px;
+      color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.9rem;
+      transition:border-color .2s; outline:none;
+    }
+    .form-group input:focus, .form-group select:focus { border-color:var(--gold); }
+    .form-group select option { background:var(--navy3); }
+    .btn-submit {
+      width:100%; padding:14px; border:none; border-radius:12px; cursor:pointer;
+      background:linear-gradient(135deg, #25D366, #128C7E);
+      color:#fff; font-family:'DM Sans',sans-serif; font-weight:800; font-size:0.92rem; letter-spacing:.5px;
+      box-shadow:0 0 28px rgba(37,211,102,0.25); transition:all .25s;
+    }
+    .btn-submit:hover { transform:translateY(-2px); box-shadow:0 6px 36px rgba(37,211,102,0.45); }
+
+    /* ─────── FOOTER ─────── */
+    footer {
+      background:var(--navy2); border-top:1px solid var(--border);
+      padding:2.5rem 2rem;
+    }
+    .footer-inner { max-width:1300px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; }
+    .footer-brand { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; margin-bottom:.3rem; }
+    .footer-note { font-size:0.76rem; color:var(--muted); }
+    .footer-social { display:flex; gap:.7rem; }
+    .soc-btn {
+      width:40px; height:40px; border-radius:10px; background:var(--navy3); border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center; color:var(--muted2); text-decoration:none;
+      transition:all .2s; font-size:.95rem;
+    }
+    .soc-btn:hover { border-color:var(--gold); color:var(--gold); }
+
+    /* ─────── FADE-IN ─────── */
+    .fade-in { opacity:0; transform:translateY(24px); transition:opacity .6s, transform .6s; }
+    .fade-in.visible { opacity:1; transform:none; }
+
+    /* ─────── RESPONSIVE ─────── */
+    @media(max-width:960px) {
+      .hero-inner { grid-template-columns:1fr; }
+      .hero-right { display:none; }
+      .profile-grid { grid-template-columns:1fr; }
+      .profile-card { max-width:380px; }
+      .method-grid { grid-template-columns:1fr; }
+      .method-imgwrap { display:none; }
+      .contact-wrap { grid-template-columns:1fr; }
+      .creds-grid { grid-template-columns:1fr; }
+      .nav-links { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-emblem">A</div>
+      <div class="nav-brand-text">
+        <div class="nav-brand-main">Academia Alexander</div>
+        <div class="nav-brand-sub">Viacha · Bolivia · Est. 2024</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#docente">Docente</a></li>
+      <li><a href="#universidades">Instituciones</a></li>
+      <li><a href="#horarios">Horarios</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://wa.me/59163008102?text=Hola%20Academia%20Alexander%2C%20quiero%20información" target="_blank" class="btn-wa">
+      <i class="fa-brands fa-whatsapp"></i> 63008102
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-left fade-in">
+      <div class="hero-pill"><div class="dot"></div> Inscripciones abiertas · 2026</div>
+      <h1>Cursos<br><em>Prefacultativos</em><br>de Excelencia</h1>
+      <p class="hero-desc">Matemática · Física · Química · Biología · Lenguaje · Historia. Preparación integral para universidades estatales, ESFM, institutos militares, policiales y técnicos de Bolivia.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/59163008102?text=Quiero%20inscribirme%20al%20curso%20prefacultativo" target="_blank" class="btn-primary"><i class="fa-brands fa-whatsapp"></i> Inscribirme Ahora</a>
+        <a href="#universidades" class="btn-ghost"><i class="fa-solid fa-building-columns"></i> Ver Instituciones</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">10+</div><div class="stat-label">Instituciones</div></div>
+        <div><div class="stat-num">3</div><div class="stat-label">Meses de Prep.</div></div>
+        <div><div class="stat-num">Bs200</div><div class="stat-label">Desde / Mes</div></div>
+        <div><div class="stat-num">WiFi</div><div class="stat-label">Gratis</div></div>
+      </div>
+    </div>
+    <div class="hero-right fade-in">
+      <div class="hero-imgbox">
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&q=80&w=800" alt="Estudiantes en academia">
+        <div class="card-float cf1">
+          <div class="cf1-ic"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div><strong>Ingreso Garantizado</strong><span>Docentes especializados</span></div>
+        </div>
+        <div class="card-float cf2">
+          <small>Desde solo</small>
+          <div class="price">Bs 200</div>
+          <small>/ mes · WiFi gratis</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE STRIP -->
+<div class="strip" id="horarios">
+  <div class="strip-inner">
+    <div class="strip-item"><i class="fa-solid fa-sun"></i><div><span class="lbl">Grupo A (Mañana)</span><span class="val">Lun–Vie · 19:00–20:30</span></div></div>
+    <div class="strip-item"><i class="fa-solid fa-cloud-sun"></i><div><span class="lbl">Grupo B (Sáb–Dom)</span><span class="val">07:00–12:00</span></div></div>
+    <div class="strip-item"><i class="fa-solid fa-moon"></i><div><span class="lbl">Grupo C (Sáb–Dom)</span><span class="val">14:00–19:00</span></div></div>
+    <div class="strip-item"><i class="fa-solid fa-bolt"></i><div><span class="lbl">Maratónicos</span><span class="val">Sáb y Dom · 6h intensivas</span></div></div>
+    <div class="strip-item"><i class="fa-solid fa-laptop"></i><div><span class="lbl">Virtual</span><span class="val">Todos los grupos · Zoom/Meet</span></div></div>
+    <div class="strip-item"><i class="fa-solid fa-calendar-check"></i><div><span class="lbl">Inicio de Clases</span><span class="val">18 de Mayo, 2026</span></div></div>
+  </div>
+</div>
+
+<!-- DIRECTOR / DOCENTE PROFILE -->
+<section class="profile-section" id="docente">
+  <div class="sec-wrap">
+    <div class="sec-head fade-in">
+      <div class="sec-tag"><i class="fa-solid fa-user-tie"></i> Facilitador Principal</div>
+      <h2>Conoce a tu <em>Docente</em></h2>
+      <p>Un perfil académico y profesional excepcional, con experiencia directa en los exámenes de ingreso que tú vas a dar.</p>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-card fade-in">
+        <div class="profile-card-top">
+          <div class="profile-avatar">AE</div>
+        </div>
+        <div class="profile-body">
+          <div class="profile-name">Lic. Alex Escobar Gonzales</div>
+          <div class="profile-title">Director Académico · Facilitador</div>
+          <div class="profile-contact">
+            <a href="https://wa.me/59163008102" target="_blank"><i class="fa-brands fa-whatsapp"></i> +591 63008102 · WhatsApp</a>
+            <a href="tel:+59163008102"><i class="fa-solid fa-phone"></i> Llamadas · Lun a Dom</a>
+            <a href="#contacto"><i class="fa-solid fa-location-dot"></i> Viacha, Zona Central · Galería Alexander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-info fade-in">
+        <h3>Multi-disciplinario,<br><em>Comprometido con tu Ingreso</em></h3>
+        <p>El Lic. Alex Escobar Gonzales posee una formación académica diversa y profunda que abarca el Derecho, la Ingeniería, la Contaduría, las Finanzas y la Educación Matemática. Esta combinación única le permite entender a fondo los exámenes de ingreso de cada institución y enseñar con precisión lo que realmente se evalúa.</p>
+        <div class="creds-grid">
+          <div class="cred-item">
+            <div class="cred-icon bg-gold c-gold"><i class="fa-solid fa-gavel"></i></div>
+            <div><h5>Abogado — Derecho</h5><p>Formación jurídica que fortalece el razonamiento lógico y el análisis crítico.</p></div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon bg-cyan c-cyan"><i class="fa-solid fa-microchip"></i></div>
+            <div><h5>Téc. en Ingeniería de Sistemas</h5><p>U.A.G.R.M. · Técnico y estudiante de carrera completa de Ing. Sistemas.</p></div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon bg-emerald c-emerald"><i class="fa-solid fa-calculator"></i></div>
+            <div><h5>Egresado Contaduría Pública</h5><p>U.M.S.A. · Facultad de Ciencias Económicas y Financieras, La Paz.</p></div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon bg-purple c-purple"><i class="fa-solid fa-chart-line"></i></div>
+            <div><h5>Ingeniería Financiera</h5><p>U.M.S.S. · Estudiante activo de Ingeniería Financiera, Cochabamba.</p></div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon bg-gold c-gold"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div><h5>Especialidad en Matemáticas</h5><p>E.S.F.M. "Simón Bolívar" · Formación como Maestro especialista en Matemáticas.</p></div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon bg-rose c-rose"><i class="fa-solid fa-award"></i></div>
+            <div><h5>Auxiliar de Docencia</h5><p>U.M.S.S. · Auxiliar en diferentes materias universitarias de nivel.</p></div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon bg-cyan c-cyan"><i class="fa-solid fa-book-open-reader"></i></div>
+            <div><h5>Postgrados Académicos</h5><p>Estudiante de diferentes postgrados y especializaciones en áreas técnicas y pedagógicas.</p></div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon bg-emerald c-emerald"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <div><h5>Experiencia Docente</h5><p>Años de experiencia preparando estudiantes para exámenes de admisión de UMSA, UPEA, ESFM, EMI, ANAPOL y más.</p></div>
+          </div>
+        </div>
+        <div class="areas-strip">
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Matemáticas</div>
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Física</div>
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Química</div>
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Álgebra</div>
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Trigonometría</div>
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Contabilidad</div>
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Razonamiento Lógico</div>
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Lenguaje</div>
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Historia</div>
+          <div class="area-badge"><i class="fa-solid fa-check"></i> Orientación Vocacional</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section>
+  <div class="sec-wrap">
+    <div class="sec-head fade-in">
+      <div class="sec-tag"><i class="fa-solid fa-star"></i> ¿Por qué elegirnos?</div>
+      <h2>Todo lo que necesitas <em>en un solo lugar</em></h2>
+      <p>Más que un preuniversitario: un ecosistema de preparación diseñado para que ingreses sí o sí.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-ic bg-gold c-gold"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <h4>Docente Altamente Especializado</h4>
+        <p>Un facilitador con formación en Derecho, Ing. Sistemas, Contaduría, Ing. Financiera y ESFM Matemáticas — conocedor profundo de cada examen.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-ic bg-cyan c-cyan"><i class="fa-solid fa-laptop-code"></i></div>
+        <h4>Presencial & Virtual</h4>
+        <p>Clases en aula física en Viacha o por Zoom/Meet desde cualquier rincón de Bolivia, con la misma calidad y exigencia.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-ic bg-emerald c-emerald"><i class="fa-solid fa-file-lines"></i></div>
+        <h4>Exámenes Pasados Reales</h4>
+        <p>Biblioteca completa de exámenes anteriores de UMSA, UPEA, EMI, ANAPOL, ESFM, INCOS y más — con resolución paso a paso.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-ic bg-rose c-rose"><i class="fa-solid fa-wifi"></i></div>
+        <h4>WiFi Gratis + Biblioteca</h4>
+        <p>Internet de alta velocidad, pizarras acrílicas, material didáctico y biblioteca académica completa sin costo adicional.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-ic bg-gold c-gold"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <h4>Horarios para Todos</h4>
+        <p>Grupos entre semana (noche), maratónicos sábado y domingo, y virtual. Sin excusas: hay un horario que encaja contigo.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-ic bg-purple c-purple"><i class="fa-solid fa-compass"></i></div>
+        <h4>Orientación Vocacional</h4>
+        <p>Sesiones de guía para elegir la carrera y la institución correctas según tu perfil, vocación y metas de vida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSITIES & INSTITUTIONS -->
+<section id="universidades" style="background:var(--navy2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="sec-wrap">
+    <div class="sec-head fade-in">
+      <div class="sec-tag"><i class="fa-solid fa-building-columns"></i> Plan de Estudios</div>
+      <h2>Instituciones y <em>Áreas de Ingreso</em></h2>
+      <p>Preparamos para más de 10 instituciones, con detalle completo de materias y áreas evaluadas en el PSA o prefacultativo. Haz clic en cada categoría.</p>
+    </div>
+    <div class="unis-wrap">
+
+      <!-- ═══ UNIVERSIDADES ESTATALES ═══ -->
+      <div class="uni-block fade-in">
+        <div class="uni-block-header" onclick="toggleBlock(this)">
+          <div class="uni-block-icon bg-cyan c-cyan"><i class="fa-solid fa-university"></i></div>
+          <h3>Universidades Estatales <span style="color:var(--muted);font-size:.82rem;font-weight:400">— UMSA · UPEA · UMSS · UAGRM · UTO · UAB · UATF</span></h3>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="uni-block-body open">
+          <div class="uni-grid">
+
+            <!-- UMSA -->
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=600" alt="UMSA">
+                <div class="uni-card-overlay"><div><div class="uni-name">UMSA</div><div class="uni-city">Universidad Mayor de San Andrés · La Paz</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-cyan"><i class="fa-solid fa-gear"></i> Ingeniería / Ciencias Puras (PSA)</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Álgebra</span><span class="sub-pill">Trigonometría</span><span class="sub-pill">Geometría</span><span class="sub-pill">Física</span><span class="sub-pill">Química General</span><span class="sub-pill">Razonamiento Lógico</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-gold"><i class="fa-solid fa-briefcase"></i> Ciencias Económicas y Financieras</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemática Financiera</span><span class="sub-pill">Lenguaje</span><span class="sub-pill">Historia Econ.</span><span class="sub-pill">Geografía Económica</span><span class="sub-pill">Razonamiento Verbal</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-rose"><i class="fa-solid fa-heart-pulse"></i> Área Salud — Medicina / Odontología / Farmacia</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Biología</span><span class="sub-pill">Química Orgánica</span><span class="sub-pill">Física</span><span class="sub-pill">Anatomía Básica</span><span class="sub-pill">Morfofunción</span><span class="sub-pill">Estadística Básica</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-muted"><i class="fa-solid fa-scale-balanced"></i> Derecho / Ciencias Sociales</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Historia de Bolivia</span><span class="sub-pill">Constitución Política</span><span class="sub-pill">Lenguaje</span><span class="sub-pill">Razonamiento Lógico</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-emerald"><i class="fa-solid fa-leaf"></i> Agronomía / Veterinaria</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Biología</span><span class="sub-pill">Química</span><span class="sub-pill">Matemáticas</span><span class="sub-pill">Estadística</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- UPEA -->
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=600" alt="UPEA">
+                <div class="uni-card-overlay"><div><div class="uni-name">UPEA</div><div class="uni-city">Univ. Pública de El Alto · El Alto</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-cyan"><i class="fa-solid fa-microchip"></i> Ingeniería / Tecnología</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Álgebra</span><span class="sub-pill">Matemáticas</span><span class="sub-pill">Física</span><span class="sub-pill">Química</span><span class="sub-pill">Razonamiento Lógico</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-gold"><i class="fa-solid fa-chart-line"></i> Ciencias Económicas</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemática Comercial</span><span class="sub-pill">Lenguaje</span><span class="sub-pill">Historia de Bolivia</span><span class="sub-pill">Cívica</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-muted"><i class="fa-solid fa-people-group"></i> Sociales / Humanidades</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Historia</span><span class="sub-pill">Geografía</span><span class="sub-pill">Cívica</span><span class="sub-pill">Oratoria</span><span class="sub-pill">Lenguaje</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- UMSS -->
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=80&w=600" alt="UMSS">
+                <div class="uni-card-overlay"><div><div class="uni-name">UMSS</div><div class="uni-city">Univ. Mayor de San Simón · Cochabamba</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-cyan"><i class="fa-solid fa-flask"></i> Tecnología / Ingeniería</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Álgebra</span><span class="sub-pill">Trigonometría</span><span class="sub-pill">Física Mecánica</span><span class="sub-pill">Química Gral.</span><span class="sub-pill">Geometría Analítica</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-gold"><i class="fa-solid fa-briefcase"></i> Ciencias Económicas</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Álgebra básica</span><span class="sub-pill">Lenguaje</span><span class="sub-pill">Razonamiento Verbal</span><span class="sub-pill">Matemáticas comerciales</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-rose"><i class="fa-solid fa-stethoscope"></i> Biomédicas / Salud</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Biología Celular</span><span class="sub-pill">Química Orgánica</span><span class="sub-pill">Física</span><span class="sub-pill">Estadística</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- UAGRM -->
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600" alt="UAGRM">
+                <div class="uni-card-overlay"><div><div class="uni-name">UAGRM</div><div class="uni-city">Gabriel René Moreno · Santa Cruz</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-rose"><i class="fa-solid fa-list-check"></i> Examen CUP / PSA — Todas las Áreas</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemáticas</span><span class="sub-pill">Lenguaje y Com.</span><span class="sub-pill">Ciencias Naturales</span><span class="sub-pill">Ciencias Sociales</span><span class="sub-pill">Valores</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-cyan"><i class="fa-solid fa-gear"></i> Ingeniería (específico)</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Álgebra</span><span class="sub-pill">Física Aplicada</span><span class="sub-pill">Química</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- UTO -->
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=600" alt="UTO">
+                <div class="uni-card-overlay"><div><div class="uni-name">UTO</div><div class="uni-city">Univ. Técnica de Oruro · Oruro</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-cyan"><i class="fa-solid fa-industry"></i> FNI — Ingeniería</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Cálculo Preuniv.</span><span class="sub-pill">Física Industrial</span><span class="sub-pill">Química Gral.</span><span class="sub-pill">Geometría</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-gold"><i class="fa-solid fa-briefcase"></i> Ciencias Económicas</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemáticas</span><span class="sub-pill">Contabilidad Básica</span><span class="sub-pill">Lenguaje</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- UAB -->
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?auto=format&fit=crop&q=80&w=600" alt="UAB">
+                <div class="uni-card-overlay"><div><div class="uni-name">UAB / UATF</div><div class="uni-city">Beni / Tomás Frías · Potosí</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-muted"><i class="fa-solid fa-list-check"></i> Examen Común</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemáticas</span><span class="sub-pill">Lenguaje</span><span class="sub-pill">Ciencias Nat.</span><span class="sub-pill">Historia</span><span class="sub-pill">Física / Química</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ EMI ═══ -->
+      <div class="uni-block fade-in">
+        <div class="uni-block-header" onclick="toggleBlock(this)">
+          <div class="uni-block-icon bg-gold c-gold"><i class="fa-solid fa-helmet-safety"></i></div>
+          <h3>EMI — Escuela Militar de Ingeniería <span style="color:var(--muted);font-size:.82rem;font-weight:400">— La Paz · Santa Cruz · Cochabamba</span></h3>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="uni-block-body">
+          <div class="uni-grid">
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&q=80&w=600" alt="EMI">
+                <div class="uni-card-overlay"><div><div class="uni-name">EMI</div><div class="uni-city">Escuela Militar de Ingeniería · Bolivia</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-gold"><i class="fa-solid fa-calculator"></i> Ingeniería Civil / Eléctrica / Electrónica / Telecomunicaciones / Sistemas</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Álgebra Lineal</span><span class="sub-pill">Trigonometría</span><span class="sub-pill">Geometría Analítica</span><span class="sub-pill">Física Teórico-Práctica</span><span class="sub-pill">Química General</span><span class="sub-pill">Inglés Técnico</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-muted"><i class="fa-solid fa-brain"></i> Aptitudes y Psicotécnicos</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Razonamiento Abstracto</span><span class="sub-pill">Aptitud Numérica</span><span class="sub-pill">Aptitud Verbal</span><span class="sub-pill">Psicotécnicos</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ESFM ═══ -->
+      <div class="uni-block fade-in">
+        <div class="uni-block-header" onclick="toggleBlock(this)">
+          <div class="uni-block-icon bg-emerald c-emerald"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>ESFM — Escuelas Superiores de Formación de Maestros <span style="color:var(--muted);font-size:.82rem;font-weight:400">— Todas las Especialidades</span></h3>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="uni-block-body open">
+          <!-- Tronco Común -->
+          <div style="background:rgba(52,211,153,0.05); border:1px solid rgba(52,211,153,0.2); border-radius:14px; padding:1.4rem 1.6rem; margin-bottom:1.5rem;">
+            <div class="sub-group-title c-emerald" style="margin-bottom:10px;font-size:.82rem;"><i class="fa-solid fa-star"></i> TRONCO COMÚN — Todas las Especialidades deben rendir:</div>
+            <div class="sub-list">
+              <span class="sub-pill" style="border-color:rgba(52,211,153,.3);color:var(--emerald);">Comprensión Lectora</span>
+              <span class="sub-pill" style="border-color:rgba(52,211,153,.3);color:var(--emerald);">Realidad Nacional</span>
+              <span class="sub-pill" style="border-color:rgba(52,211,153,.3);color:var(--emerald);">Constitución Política del Estado</span>
+              <span class="sub-pill" style="border-color:rgba(52,211,153,.3);color:var(--emerald);">Leyes Educativas (070, RM 001/2026)</span>
+              <span class="sub-pill" style="border-color:rgba(52,211,153,.3);color:var(--emerald);">Aptitud Pedagógica</span>
+              <span class="sub-pill" style="border-color:rgba(52,211,153,.3);color:var(--emerald);">Cosmovisión e Interculturalidad</span>
+              <span class="sub-pill" style="border-color:rgba(52,211,153,.3);color:var(--emerald);">Psicología Educativa Básica</span>
+            </div>
+          </div>
+          <div class="esfm-grid">
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-square-root-variable"></i></div>
+                <h4>Especialidad Matemáticas</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Ciencias Exactas</div>
+              <div class="sub-list">
+                <span class="sub-pill">Aritmética Avanzada</span><span class="sub-pill">Álgebra Matricial</span><span class="sub-pill">Geometría Euclidiana</span><span class="sub-pill">Trigonometría</span><span class="sub-pill">Probabilidad y Estadística</span><span class="sub-pill">Razonamiento Matemático</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-atom"></i></div>
+                <h4>Especialidad Física</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Ciencias Exactas</div>
+              <div class="sub-list">
+                <span class="sub-pill">Mecánica Clásica</span><span class="sub-pill">Termodinámica</span><span class="sub-pill">Óptica y Ondas</span><span class="sub-pill">Electromagnetismo</span><span class="sub-pill">Física Experimental</span><span class="sub-pill">Matemáticas (apoyo)</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-vial"></i></div>
+                <h4>Especialidad Química</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Ciencias Exactas</div>
+              <div class="sub-list">
+                <span class="sub-pill">Química Inorgánica</span><span class="sub-pill">Química Orgánica</span><span class="sub-pill">Estequiometría</span><span class="sub-pill">Tabla Periódica</span><span class="sub-pill">Laboratorio Básico</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-dna"></i></div>
+                <h4>Especialidad Biología</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Ciencias Naturales</div>
+              <div class="sub-list">
+                <span class="sub-pill">Biología Celular</span><span class="sub-pill">Genética Básica</span><span class="sub-pill">Ecología</span><span class="sub-pill">Anatomía Humana</span><span class="sub-pill">Botánica</span><span class="sub-pill">Zoología</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-book-open"></i></div>
+                <h4>Especialidad Lenguaje y Literatura</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Humanidades</div>
+              <div class="sub-list">
+                <span class="sub-pill">Gramática</span><span class="sub-pill">Comprensión Lectora</span><span class="sub-pill">Literatura Boliviana</span><span class="sub-pill">Redacción</span><span class="sub-pill">Ortografía y Semántica</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-globe"></i></div>
+                <h4>Especialidad Ciencias Sociales</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Humanidades</div>
+              <div class="sub-list">
+                <span class="sub-pill">Historia Boliviana</span><span class="sub-pill">Geografía</span><span class="sub-pill">Sociología Básica</span><span class="sub-pill">Historia Universal</span><span class="sub-pill">Economía</span><span class="sub-pill">Cívica</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-baby"></i></div>
+                <h4>Especialidad Educación Inicial</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Pedagógica</div>
+              <div class="sub-list">
+                <span class="sub-pill">Psicología Infantil</span><span class="sub-pill">Lenguaje y Com.</span><span class="sub-pill">Estimulación Temprana</span><span class="sub-pill">Desarrollo Motor</span><span class="sub-pill">Música y Arte Básico</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-children"></i></div>
+                <h4>Especialidad Primaria Comunitaria Vocacional</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Pedagógica</div>
+              <div class="sub-list">
+                <span class="sub-pill">Comunicación y Lenguaje</span><span class="sub-pill">Matemáticas Básica</span><span class="sub-pill">MESCP</span><span class="sub-pill">Psicología del Aprendizaje</span><span class="sub-pill">Arte</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-palette"></i></div>
+                <h4>Especialidad Artes Plásticas</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Expresión Artística</div>
+              <div class="sub-list">
+                <span class="sub-pill">Dibujo y Geometría</span><span class="sub-pill">Historia del Arte</span><span class="sub-pill">Apreciación Artística</span><span class="sub-pill">Lenguaje Plástico</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-music"></i></div>
+                <h4>Especialidad Música</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Expresión Artística</div>
+              <div class="sub-list">
+                <span class="sub-pill">Teoría Musical</span><span class="sub-pill">Solfeo</span><span class="sub-pill">Historia de la Música</span><span class="sub-pill">Instrumento (Prueba Práctica)</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-running"></i></div>
+                <h4>Especialidad Ed. Física y Deportes</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Educación Física</div>
+              <div class="sub-list">
+                <span class="sub-pill">Anatomía y Fisiología</span><span class="sub-pill">Deportes (Prueba Práctica)</span><span class="sub-pill">Biomecánica Básica</span><span class="sub-pill">Psicología del Deporte</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-landmark"></i></div>
+                <h4>Especialidad Filosofía / Psicología</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Humanidades</div>
+              <div class="sub-list">
+                <span class="sub-pill">Lógica y Filosofía</span><span class="sub-pill">Psicología General</span><span class="sub-pill">Ética</span><span class="sub-pill">Epistemología</span><span class="sub-pill">Comprensión Lectora</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-language"></i></div>
+                <h4>Especialidad Inglés (Lengua Extranjera)</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Lenguas Extranjeras</div>
+              <div class="sub-list">
+                <span class="sub-pill">Gramática Inglesa</span><span class="sub-pill">Comprensión Lectora ENG</span><span class="sub-pill">Listening / Speaking (básico)</span><span class="sub-pill">Vocabulario</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-hands-praying"></i></div>
+                <h4>Especialidad Cosmovisiones / Aymara / Quechua</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área IPELC / Lenguas Originarias</div>
+              <div class="sub-list">
+                <span class="sub-pill">Lengua Aymara/Quechua</span><span class="sub-pill">Cosmovisión Andina</span><span class="sub-pill">Historia Precolombina</span><span class="sub-pill">Descolonización</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-laptop"></i></div>
+                <h4>Especialidad Informática / Tecnología</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Tecnológica</div>
+              <div class="sub-list">
+                <span class="sub-pill">Lógica de Programación</span><span class="sub-pill">Ofimática</span><span class="sub-pill">Redes Básicas</span><span class="sub-pill">Matemáticas</span><span class="sub-pill">Razonamiento Lógico</span>
+              </div>
+            </div>
+
+            <div class="esfm-card">
+              <div class="esfm-card-top">
+                <div class="esfm-ic"><i class="fa-solid fa-utensils"></i></div>
+                <h4>Especialidad Técnica (Agropecuaria / Industria)</h4>
+              </div>
+              <div class="esfm-spec-badge"><i class="fa-solid fa-check"></i> Área Técnica Tecnológica Productiva</div>
+              <div class="sub-list">
+                <span class="sub-pill">Ciencias Naturales</span><span class="sub-pill">Biología</span><span class="sub-pill">Química</span><span class="sub-pill">Razonamiento Lógico</span><span class="sub-pill">Matemáticas</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ INSTITUTOS MILITARES ═══ -->
+      <div class="uni-block fade-in">
+        <div class="uni-block-header" onclick="toggleBlock(this)">
+          <div class="uni-block-icon bg-rose c-rose"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Institutos Militares y Colegios de las FF.AA. <span style="color:var(--muted);font-size:.82rem;font-weight:400">— COLMIL · ESMA · ESPA · EADA · ESMIL · FAB</span></h3>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="uni-block-body">
+          <div class="uni-grid">
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&q=80&w=600" alt="COLMIL">
+                <div class="uni-card-overlay"><div><div class="uni-name">COLMIL</div><div class="uni-city">Colegio Militar del Ejército · La Paz</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-rose"><i class="fa-solid fa-star"></i> Materias del Examen</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemáticas</span><span class="sub-pill">Física</span><span class="sub-pill">Química</span><span class="sub-pill">Geografía Patria</span><span class="sub-pill">Historia de Bolivia</span><span class="sub-pill">Razonamiento Abstracto</span><span class="sub-pill">Cívica</span><span class="sub-pill">Lenguaje</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-muted"><i class="fa-solid fa-clipboard-check"></i> Evaluaciones Adicionales</div>
+                  <div class="sub-list"><span class="sub-pill">Psicotécnicos</span><span class="sub-pill">Aptitud Física</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1570126618953-d437176e8c79?auto=format&fit=crop&q=80&w=600" alt="ESMA">
+                <div class="uni-card-overlay"><div><div class="uni-name">ESMA / ESPA</div><div class="uni-city">Escuela Superior de Marina · Armada</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-rose"><i class="fa-solid fa-anchor"></i> Materias del Examen</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemáticas</span><span class="sub-pill">Física</span><span class="sub-pill">Química</span><span class="sub-pill">Historia Naval Bolivia</span><span class="sub-pill">Geografía</span><span class="sub-pill">Inglés Básico</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&q=80&w=600" alt="FAB">
+                <div class="uni-card-overlay"><div><div class="uni-name">FAB / EADA</div><div class="uni-city">Fuerza Aérea Boliviana</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-rose"><i class="fa-solid fa-plane"></i> Materias del Examen</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemáticas</span><span class="sub-pill">Física (Mecánica/Vuelo)</span><span class="sub-pill">Química</span><span class="sub-pill">Inglés Aeronáutico</span><span class="sub-pill">Razonamiento Espacial</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ INSTITUTOS POLICIALES ═══ -->
+      <div class="uni-block fade-in">
+        <div class="uni-block-header" onclick="toggleBlock(this)">
+          <div class="uni-block-icon" style="background:rgba(251,113,133,0.1);color:var(--rose);"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Institutos Policiales <span style="color:var(--muted);font-size:.82rem;font-weight:400">— ANAPOL · FATESCIPOL · Escuelas Regionales</span></h3>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="uni-block-body">
+          <div class="uni-grid">
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=600" alt="ANAPOL">
+                <div class="uni-card-overlay"><div><div class="uni-name">ANAPOL</div><div class="uni-city">Academia Nacional de Policías · La Paz</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-rose"><i class="fa-solid fa-badge-check"></i> Examen de Admisión</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Historia de Bolivia</span><span class="sub-pill">Geografía Nacional</span><span class="sub-pill">Cívica y Constitución</span><span class="sub-pill">Lenguaje</span><span class="sub-pill">Literatura</span><span class="sub-pill">Psicotécnicos</span><span class="sub-pill">Razonamiento Lógico</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-muted"><i class="fa-solid fa-dumbbell"></i> Aptitudes</div>
+                  <div class="sub-list"><span class="sub-pill">Aptitud Física</span><span class="sub-pill">Evaluación Psicológica</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=600" alt="FATESCIPOL">
+                <div class="uni-card-overlay"><div><div class="uni-name">FATESCIPOL</div><div class="uni-city">Escuela de Técnicos en Ciencias Policiales</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-rose"><i class="fa-solid fa-star"></i> Examen</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemáticas Básica</span><span class="sub-pill">Lenguaje</span><span class="sub-pill">Historia Bolivia</span><span class="sub-pill">Geografía</span><span class="sub-pill">Legislación Básica</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ INCOS & INSTITUTOS TÉCNICOS ═══ -->
+      <div class="uni-block fade-in">
+        <div class="uni-block-header" onclick="toggleBlock(this)">
+          <div class="uni-block-icon bg-purple c-purple"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h3>INCOS & Institutos Técnicos Superiores <span style="color:var(--muted);font-size:.82rem;font-weight:400">— Administración · Contabilidad · Enfermería · Tecnología · Derecho</span></h3>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="uni-block-body">
+          <div class="uni-grid">
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=600" alt="INCOS">
+                <div class="uni-card-overlay"><div><div class="uni-name">INCOS</div><div class="uni-city">Instituto Normal de Contabilidad · La Paz</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-purple"><i class="fa-solid fa-calculator"></i> Contabilidad / Auditoría / Administración</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemática Comercial</span><span class="sub-pill">Contabilidad Básica</span><span class="sub-pill">Redacción Comercial</span><span class="sub-pill">Ortografía</span><span class="sub-pill">Razonamiento Lógico</span><span class="sub-pill">Lenguaje</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&q=80&w=600" alt="Institutos Salud">
+                <div class="uni-card-overlay"><div><div class="uni-name">Institutos Salud</div><div class="uni-city">Enfermería · Fisioterapia · Laboratorio Clínico</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-rose"><i class="fa-solid fa-syringe"></i> Área Salud Técnica</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Biología Humana</span><span class="sub-pill">Química Básica</span><span class="sub-pill">Anatomía</span><span class="sub-pill">Lenguaje</span><span class="sub-pill">Matemáticas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=600" alt="Institutos Tecnología">
+                <div class="uni-card-overlay"><div><div class="uni-name">Institutos Tecnológicos</div><div class="uni-city">Electrónica · Mecánica · Computación · Construcción</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-cyan"><i class="fa-solid fa-gear"></i> Área Técnica-Tecnológica</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Matemáticas</span><span class="sub-pill">Física Básica</span><span class="sub-pill">Dibujo Técnico</span><span class="sub-pill">Razonamiento Espacial</span><span class="sub-pill">Lenguaje</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=600" alt="Derecho Técnico">
+                <div class="uni-card-overlay"><div><div class="uni-name">Técnicos en Derecho</div><div class="uni-city">Auxiliares Judiciales · Paralegales</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-muted"><i class="fa-solid fa-scale-balanced"></i> Área Jurídica Técnica</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Constitución Política</span><span class="sub-pill">Lenguaje</span><span class="sub-pill">Historia de Bolivia</span><span class="sub-pill">Lógica Jurídica</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ UNIVERSIDADES PRIVADAS ═══ -->
+      <div class="uni-block fade-in">
+        <div class="uni-block-header" onclick="toggleBlock(this)">
+          <div class="uni-block-icon bg-gold c-gold"><i class="fa-solid fa-building"></i></div>
+          <h3>Universidades Privadas <span style="color:var(--muted);font-size:.82rem;font-weight:400">— UCB · UDABOL · U. Loyola · U. Nur · U. Real</span></h3>
+          <i class="fa-solid fa-chevron-down chevron"></i>
+        </div>
+        <div class="uni-block-body">
+          <div class="uni-grid">
+            <div class="uni-card">
+              <div class="uni-card-head">
+                <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?auto=format&fit=crop&q=80&w=600" alt="UCB">
+                <div class="uni-card-overlay"><div><div class="uni-name">UCB / UDABOL / Real</div><div class="uni-city">Privadas con Prefacultativo</div></div></div>
+              </div>
+              <div class="uni-card-body">
+                <div class="sub-group">
+                  <div class="sub-group-title c-gold"><i class="fa-solid fa-list-check"></i> Examen de Suficiencia (común)</div>
+                  <div class="sub-list">
+                    <span class="sub-pill">Razonamiento Matemático</span><span class="sub-pill">Razonamiento Verbal</span><span class="sub-pill">Comprensión Lectora</span><span class="sub-pill">Razonamiento Abstracto</span><span class="sub-pill">Inglés Básico</span>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-group-title c-muted"><i class="fa-solid fa-building-columns"></i> Nivelación por Carrera</div>
+                  <div class="sub-list"><span class="sub-pill">Matemáticas (Ing./Econ.)</span><span class="sub-pill">Biología (Salud)</span><span class="sub-pill">Química</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE DETAIL -->
+<section id="horarios-detalle">
+  <div class="sec-wrap">
+    <div class="sec-head fade-in">
+      <div class="sec-tag"><i class="fa-solid fa-calendar-days"></i> Horarios</div>
+      <h2>Clases <em>todos los días</em></h2>
+      <p>Lunes a domingo, en la modalidad que mejor se adapta a tu vida y tus metas.</p>
+    </div>
+    <div class="sched-grid">
+      <div class="sched-card fade-in">
+        <h4>Grupo A — Noche</h4>
+        <div class="sched-time">19:00 – 20:30</div>
+        <div class="sched-days"><i class="fa-solid fa-calendar-week c-gold"></i> Lunes a Viernes</div>
+        <div class="badges"><span class="badge badge-g">Presencial</span><span class="badge badge-c">Virtual</span></div>
+      </div>
+      <div class="sched-card fade-in">
+        <h4>Grupo B — Mañana</h4>
+        <div class="sched-time">07:00 – 12:00</div>
+        <div class="sched-days"><i class="fa-solid fa-calendar-week c-gold"></i> Sábado y Domingo</div>
+        <div class="badges"><span class="badge badge-g">Presencial</span><span class="badge badge-c">Virtual</span></div>
+      </div>
+      <div class="sched-card fade-in">
+        <h4>Grupo C — Tarde</h4>
+        <div class="sched-time">14:00 – 19:00</div>
+        <div class="sched-days"><i class="fa-solid fa-calendar-week c-gold"></i> Sábado y Domingo</div>
+        <div class="badges"><span class="badge badge-g">Presencial</span><span class="badge badge-c">Virtual</span></div>
+      </div>
+      <div class="sched-card fade-in">
+        <h4>Maratónico Mañana</h4>
+        <div class="sched-time">07:00 – 13:00</div>
+        <div class="sched-days"><i class="fa-solid fa-calendar-week c-gold"></i> Sábado y Domingo</div>
+        <div class="badges"><span class="badge badge-r">Intensivo</span><span class="badge badge-g">Presencial</span><span class="badge badge-c">Virtual</span></div>
+      </div>
+      <div class="sched-card fade-in">
+        <h4>Maratónico Tarde</h4>
+        <div class="sched-time">14:00 – 19:00</div>
+        <div class="sched-days"><i class="fa-solid fa-calendar-week c-gold"></i> Sábado y Domingo</div>
+        <div class="badges"><span class="badge badge-r">Intensivo</span><span class="badge badge-g">Presencial</span><span class="badge badge-c">Virtual</span></div>
+      </div>
+      <div class="sched-card fade-in" style="border-color:rgba(56,189,248,0.3); background:linear-gradient(135deg,var(--navy3),rgba(56,189,248,0.04));">
+        <h4>Clases Virtuales</h4>
+        <div class="sched-time" style="color:var(--cyan);">TODOS LOS HORARIOS</div>
+        <div class="sched-days"><i class="fa-solid fa-globe c-cyan"></i> Desde cualquier lugar de Bolivia</div>
+        <div class="badges"><span class="badge badge-c">Zoom / Meet</span><span class="badge badge-y">Grabaciones</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section style="background:var(--navy2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="sec-wrap">
+    <div class="method-grid">
+      <div class="method-imgwrap fade-in">
+        <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&q=80&w=800" alt="Metodología de estudio">
+      </div>
+      <div class="fade-in">
+        <div class="sec-tag"><i class="fa-solid fa-brain"></i> Metodología</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-top:.8rem;letter-spacing:-.3px;">Aquí se estudia <em style="color:var(--gold);">de verdad</em></h2>
+        <p style="color:var(--muted2);margin-top:.8rem;line-height:1.75;">No memorizamos. Entendemos, razonamos y resolvemos con velocidad. Nuestro método combina teoría sólida con práctica intensiva basada en exámenes pasados reales.</p>
+        <div class="method-items">
+          <div class="method-item">
+            <div class="m-num">01</div>
+            <div><h5>Simulacros con Tiempo Cronometrado</h5><p>Entrenamos la mente para responder preguntas complejas en menos de 1.5 min por ítem, replicando el estrés del examen real.</p></div>
+          </div>
+          <div class="method-item">
+            <div class="m-num">02</div>
+            <div><h5>Método Paso a Paso</h5><p>Desglosamos cada fórmula desde cero en Matemática, Física y Química para que entiendas el porqué de cada procedimiento.</p></div>
+          </div>
+          <div class="method-item">
+            <div class="m-num">03</div>
+            <div><h5>Bancos de Exámenes Oficiales</h5><p>Acceso inmediato a recopilaciones históricas de exámenes pasados reales con guías de resolución y formularios actualizados.</p></div>
+          </div>
+          <div class="method-item">
+            <div class="m-num">04</div>
+            <div><h5>Orientación Vocacional Incluida</h5><p>Sesiones para elegir la carrera correcta y conocer a fondo los requisitos de cada institución a la que postulas.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section>
+  <div class="sec-wrap">
+    <div class="sec-head fade-in">
+      <div class="sec-tag"><i class="fa-solid fa-box-open"></i> Recursos</div>
+      <h2>Todo incluido en <em>tu matrícula</em></h2>
+      <p>Sin costos ocultos. Todo lo que necesitas para triunfar está aquí.</p>
+    </div>
+    <div class="res-grid">
+      <div class="res-card fade-in"><span class="res-ic">📄</span><h5>Formularios Oficiales</h5><p>Compendios actualizados por institución con fórmulas clave, teoremas y datos de referencia.</p></div>
+      <div class="res-card fade-in"><span class="res-ic">📝</span><h5>Exámenes Pasados</h5><p>Bancos completos de años anteriores de UMSA, UPEA, EMI, ANAPOL, ESFM y más.</p></div>
+      <div class="res-card fade-in"><span class="res-ic">📚</span><h5>Biblioteca Completa</h5><p>Acceso gratuito a textos académicos, libros de práctica y materiales de referencia.</p></div>
+      <div class="res-card fade-in"><span class="res-ic">📶</span><h5>WiFi de Alta Velocidad</h5><p>Internet gratis dentro de las instalaciones para estudiantes presenciales.</p></div>
+      <div class="res-card fade-in"><span class="res-ic">🎥</span><h5>Clases Grabadas</h5><p>Acceso a grabaciones de sesiones para repasar cuando y donde quieras.</p></div>
+      <div class="res-card fade-in"><span class="res-ic">🧭</span><h5>Orientación Vocacional</h5><p>Guía personalizada para elegir la carrera y la institución correctas para tu perfil.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="precios" style="background:var(--navy2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="sec-wrap">
+    <div class="sec-head fade-in">
+      <div class="sec-tag"><i class="fa-solid fa-tag"></i> Precios</div>
+      <h2>Inversión en <em>tu futuro</em></h2>
+      <p>Precios accesibles sin sacrificar calidad. Incluye todos los recursos.</p>
+    </div>
+    <div class="pricing-wrap">
+      <div class="price-card fade-in">
+        <h4>Plan Mensual</h4>
+        <div class="price-num"><span>Bs</span> 200</div>
+        <div class="price-per">por mes</div>
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> Clases presenciales o virtuales</li>
+          <li><i class="fa-solid fa-check"></i> Un turno a elección</li>
+          <li><i class="fa-solid fa-check"></i> Formularios incluidos</li>
+          <li><i class="fa-solid fa-check"></i> WiFi gratuito</li>
+          <li><i class="fa-solid fa-check"></i> Acceso a biblioteca</li>
+        </ul>
+        <a href="https://wa.me/59163008102?text=Quiero%20el%20plan%20mensual%20Bs200" target="_blank" class="btn-enroll">Inscribirme</a>
+      </div>
+      <div class="price-card featured fade-in">
+        <div class="price-featured-label">Más Popular</div>
+        <h4>Curso Completo 3 Meses</h4>
+        <div class="price-num"><span>Bs</span> 500</div>
+        <div class="price-per">pago único · ahorra Bs 100</div>
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> Todo del plan mensual</li>
+          <li><i class="fa-solid fa-check"></i> Exámenes pasados completos</li>
+          <li><i class="fa-solid fa-check"></i> Sesión de orientación vocacional</li>
+          <li><i class="fa-solid fa-check"></i> Acceso a clases grabadas</li>
+          <li><i class="fa-solid fa-check"></i> Prioridad en consultas</li>
+        </ul>
+        <a href="https://wa.me/59163008102?text=Quiero%20el%20Curso%20Completo%20de%203%20meses%20por%20Bs%20500" target="_blank" class="btn-enroll gold">Inscribirme Ahora</a>
+      </div>
+      <div class="price-card fade-in">
+        <h4>Maratónico Fin de Semana</h4>
+        <div class="price-num"><span>Bs</span> 120</div>
+        <div class="price-per">por mes · sáb y dom</div>
+        <ul class="price-features">
+          <li><i class="fa-solid fa-check"></i> Clases intensivas de 6 horas</li>
+          <li><i class="fa-solid fa-check"></i> Presencial y/o virtual</li>
+          <li><i class="fa-solid fa-check"></i> Simulacros cronometrados</li>
+          <li><i class="fa-solid fa-check"></i> Formularios y material</li>
+        </ul>
+        <a href="https://wa.me/59163008102?text=Quiero%20el%20plan%20maratonico%20de%20fin%20de%20semana" target="_blank" class="btn-enroll">Inscribirme</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="contact-wrap">
+    <div class="contact-info fade-in">
+      <div class="sec-tag" style="margin-bottom:1rem;"><i class="fa-solid fa-envelope"></i> Contacto</div>
+      <h2>Asegura tu <em>cupo hoy</em></h2>
+      <p>Los grupos se llenan rápido. Escríbenos y un asesor te confirmará horario, precio y detalles de inscripción en minutos.</p>
+      <div class="contact-detail"><div class="cd-ic"><i class="fa-brands fa-whatsapp"></i></div><div class="cd-text"><strong>+591 63008102</strong><span>WhatsApp · llamadas · Lun–Dom</span></div></div>
+      <div class="contact-detail"><div class="cd-ic"><i class="fa-solid fa-location-dot"></i></div><div class="cd-text"><strong>Viacha, Zona Central</strong><span>Calle Batallón Independencia N° 20 · Galería Alexander, Oficina 2 (detrás del mercado)</span></div></div>
+      <div class="contact-detail"><div class="cd-ic"><i class="fa-solid fa-clock"></i></div><div class="cd-text"><strong>Lunes a Domingo</strong><span>07:00 – 22:30</span></div></div>
+      <div class="contact-detail"><div class="cd-ic"><i class="fa-solid fa-wifi"></i></div><div class="cd-text"><strong>WiFi Gratis en Instalaciones</strong><span>Pizarras, biblioteca, exámenes pasados</span></div></div>
+    </div>
+    <div class="contact-form fade-in">
+      <h4>Solicitar Información</h4>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre completo"></div>
+        <div class="form-group"><label>Celular</label><input type="tel" placeholder="63008102"></div>
+      </div>
+      <div class="form-group">
+        <label>Institución a la que postulas</label>
+        <select>
+          <option>UMSA – Ingeniería / Ciencias Puras</option>
+          <option>UMSA – Ciencias Económicas</option>
+          <option>UMSA – Medicina / Salud</option>
+          <option>UMSA – Derecho / Sociales</option>
+          <option>UPEA – El Alto</option>
+          <option>UMSS – Cochabamba</option>
+          <option>UAGRM – Santa Cruz</option>
+          <option>UTO – Oruro</option>
+          <option>EMI – Escuela Militar de Ingeniería</option>
+          <option>COLMIL – Colegio Militar</option>
+          <option>FAB – Fuerza Aérea</option>
+          <option>ANAPOL – Academia Nacional de Policías</option>
+          <option>FATESCIPOL</option>
+          <option>ESFM – Especialidad Matemáticas</option>
+          <option>ESFM – Especialidad Física</option>
+          <option>ESFM – Especialidad Química</option>
+          <option>ESFM – Especialidad Biología</option>
+          <option>ESFM – Lenguaje y Literatura</option>
+          <option>ESFM – Ciencias Sociales</option>
+          <option>ESFM – Educación Inicial</option>
+          <option>ESFM – Primaria Comunitaria</option>
+          <option>ESFM – Artes Plásticas</option>
+          <option>ESFM – Música</option>
+          <option>ESFM – Educación Física</option>
+          <option>ESFM – Filosofía / Psicología</option>
+          <option>ESFM – Inglés</option>
+          <option>ESFM – Informática / Tecnología</option>
+          <option>ESFM – Cosmovisiones / Lengua Originaria</option>
+          <option>INCOS / Institutos Técnicos</option>
+          <option>UCB / Universidades Privadas</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Horario preferido</label>
+        <select>
+          <option>Grupo A Noche (Lun–Vie 19:00–20:30)</option>
+          <option>Grupo B Mañana (Sáb–Dom 07:00–12:00)</option>
+          <option>Grupo C Tarde (Sáb–Dom 14:00–19:00)</option>
+          <option>Maratónico Sáb–Dom Mañana (07:00–13:00)</option>
+          <option>Maratónico Sáb–Dom Tarde (14:00–19:00)</option>
+          <option>Virtual (cualquier horario)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Modalidad</label>
+        <select><option>Presencial</option><option>Virtual</option><option>Ambas</option></select>
+      </div>
+      <button class="btn-submit" onclick="sendWhatsapp()"><i class="fa-brands fa-whatsapp"></i> &nbsp; ENVIAR POR WHATSAPP</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Academia Alexander</div>
+      <div class="footer-note">© 2026 · Instituto de Nivelación y Cursos Prefacultativos · Viacha, La Paz, Bolivia</div>
+    </div>
+    <div class="footer-social">
+      <a href="https://wa.me/59163008102" target="_blank" class="soc-btn"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="#" class="soc-btn"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#" class="soc-btn"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="#" class="soc-btn"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleBlock(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+  }
+
+  function sendWhatsapp() {
+    const name = document.querySelector('input[placeholder="Tu nombre completo"]').value || 'Estudiante';
+    const phone = document.querySelector('input[placeholder="63008102"]').value || '';
+    const selects = document.querySelectorAll('.contact-form select');
+    const inst = selects[0]?.value || '';
+    const horario = selects[1]?.value || '';
+    const modalidad = selects[2]?.value || '';
+    const msg = encodeURIComponent(`Hola Academia Alexander! 👋\nNombre: ${name}\nCelular: ${phone}\nInstitución: ${inst}\nHorario: ${horario}\nModalidad: ${modalidad}\n\nQuiero más información sobre el curso prefacultativo.`);
+    window.open(`https://wa.me/59163008102?text=${msg}`, '_blank');
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
